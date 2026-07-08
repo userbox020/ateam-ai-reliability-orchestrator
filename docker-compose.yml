@@ -1,0 +1,9 @@
+services:
+  api:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: sh -c "pip install -e . && uvicorn ai_reliability_orchestrator.api:app --host 0.0.0.0 --port 8080"
+    ports:
+      - "8080:8080"
